@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html manifest="wobkot.manifest">
+<head>
+<meta charset="utf-8">
+<title>Auto JB PS4 9.00 - 14.02</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>APsI</h1>
+<hr>
+<br>
+<h1 id="msgs" style="font-size: 30px;margin-top: 65px;margin-bottom: 455px;">Mulai menginstall cache...</h1>
+<br>
+<br>
+<h1 class="credits-line">Special Thanks to:: TheFloW - SpecterDev - ChendoChap - Znullptr - Sleirsgoevy - SiSTRo - Feyzee - AlAzif - Kameleon - abc - ufm42 - GamerHack, dll.</h1>
+<script>
+history.replaceState(null, null, "index.html");
+var histlength = history.length;
+if (histlength > 1) {
+    history.go(-(histlength - 1));
+}
+
+var msgs = document.getElementById("msgs");
+
+function DLProgress(e) {
+    if (e.lengthComputable && e.total > 0) {
+        var percent = Math.round((e.loaded / e.total) * 100);
+        msgs.innerHTML = "Install Offline Cache: " + percent + "%";
+    } else {
+        msgs.innerHTML = "Install Offline Cache...";
+    }
+}
+
+function DisplayCacheProgress() {
+    msgs.innerHTML = "Cache Berhasil diinstall ✔";
+    setTimeout(function() {
+        msgs.innerHTML = "Tekan Tombol PS dan buka kembali Internet Browser";
+    }, 1500);
+}
+
+if (window.applicationCache) {
+    window.applicationCache.addEventListener("progress", DLProgress, false);
+    window.applicationCache.addEventListener("cached", DisplayCacheProgress, false);
+    window.applicationCache.addEventListener("updateready", DisplayCacheProgress, false);
+    window.applicationCache.addEventListener("error", function() {
+        msgs.innerHTML = "Error Install Cache! - Tekan OPTIONS > Settings > Clear Website Data";
+    }, false);
+}
+</script>
+</body>
+</html>

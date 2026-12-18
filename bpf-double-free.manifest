@@ -1,0 +1,12 @@
+CACHE MANIFEST
+# v1.0
+
+CACHE:
+index.html
+style.css
+goldhen.bin
+fan.bin
+bpf-double-free/exploit.js
+
+NETWORK: 
+* 

@@ -1,0 +1,19 @@
+CACHE MANIFEST
+# v1.3
+
+CACHE:
+index.html
+cache_wobkot.html
+style.css
+goldhen.bin
+fan.bin
+wobkot/kernel.js
+wobkot/main.js
+wobkot/misc.js
+wobkot/userland.js
+wobkot/worker.js
+wobkot/ps4/afterglow.js
+wobkot/ps4/impl.js
+
+NETWORK:
+*

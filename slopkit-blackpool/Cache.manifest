@@ -1,0 +1,19 @@
+CACHE MANIFEST
+# v1.0
+
+CACHE:
+index.html
+../goldhen.bin
+rpc_worker.js
+js/jb.js
+js/chain_afunix.js
+js/core.js
+js/mem.js
+js/int64.js
+js/ps4_offsets.js
+js/rpc_worker.js
+js/stages/01_fire_bh.js
+js/stages/02_hen_def.js
+
+NETWORK:
+*

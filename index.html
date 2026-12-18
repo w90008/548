@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Auto JB PS4 5.05 - 14.04</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>APsI</h1>
+<hr>
+<br>
+<h1 id="msgs" style="font-size: 30px;margin-top: 65px;margin-bottom: 455px;">Loading...</h1><br>
+<br>
+<h1 class="credits-line">Special Thanks to:: TheFloW - SpecterDev - ChendoChap - Znullptr - Sleirsgoevy - SiSTRo - Feyzee - AlAzif - Kameleon - abc - ufm42 - GamerHack, dll.</h1>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    var msgs = document.getElementById("msgs");
+    var uaFull = navigator.userAgent;
+    var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
+    var isPS4 = match !== null;
+    var fwVersion = isPS4 ? match[1] : "Unknown";
+    var fwNum = parseFloat(fwVersion);
+
+    function onScriptError(src) {
+        msgs.innerHTML = "Gagal memuat: " + src + " - Tekan OPTIONS > Settings > Clear Website Data";
+    }
+
+    function loadScriptTag(src) {
+        var script = document.createElement("script");
+        script.src = src;
+        script.async = false;
+        script.onerror = function() {
+            onScriptError(src);
+        };
+        document.body.appendChild(script);
+    }
+
+    if (!isPS4) {
+        msgs.innerHTML = "Hanya untuk PS4 Firmware 5.05 - 14.04";
+        return;
+    }
+
+    if (fwNum >= 6.70 && fwNum <= 8.52) {
+        window.location.replace("psfree-lapse/index.html");
+        return;
+    }
+
+    if (fwNum === 14.04) {
+        window.location.replace("slopkit-blackpool/index.html");
+        return;
+    }
+
+    var appCache = window.applicationCache;
+    var isUncached = !appCache || appCache.status === 0 || appCache.status === appCache.UNCACHED;
+
+    if (isUncached) {
+        if (fwNum === 5.05 || fwNum === 5.07) {
+            window.location.replace("cache_bpf-double-free.html");
+        } else if (fwNum >= 9.00 && fwNum <= 14.02) {
+            window.location.replace("cache_wobkot.html");
+        } else {
+            msgs.innerHTML = 'Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>';
+        }
+    } else {
+        if (fwNum === 5.05 || fwNum === 5.07) {
+            loadScriptTag("bpf-double-free/exploit.js");
+        } else if (fwNum >= 9.00 && fwNum <= 14.02) {
+            loadScriptTag("wobkot/main.js");
+        } else {
+            msgs.innerHTML = 'Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>';
+        }
+    }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<html lang="id" manifest="Cache.manifest">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APsI - Cache PS4 14.04</title>
+<style>
+html,body{
+    margin:0;
+    width:100%;
+    height:100%;
+    background:#111;
+    color:#fff;
+    font-family:Arial,Helvetica,sans-serif;
+    overflow:hidden;
+}
+body{
+    position:relative;
+}
+#header-title{
+    position:relative;
+    z-index:1;
+    text-align:center;
+    padding:12px 24px 0;
+}
+#brand-title{
+    font-size:38px;
+    line-height:1.25;
+    font-weight:bold;
+    color:#fff;
+    text-align:center;
+}
+#header-title hr{
+    border:0;
+    border-top:1px solid #333;
+    width:92%;
+    margin:14px auto 0;
+}
+#cache-box{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:min(760px,88vw);
+    text-align:center;
+}
+h1{
+    margin:0 0 8px;
+    font-size:clamp(15px,5vw,20px);
+    font-weight:800;
+}
+#subtitle{
+    margin:0 0 28px;
+    color:#8f9198;
+    font-weight:700;
+}
+#status{
+    font-size:1.15rem;
+    font-weight:800;
+    margin-bottom:10px;
+}
+#detail{
+    min-height:20px;
+    color:#6f7076;
+    font-size:.9rem;
+}
+.bar{
+    width:100%;
+    height:18px;
+    margin-top:22px;
+    background:#242529;
+    border:1px solid #3b3c42;
+    border-radius:999px;
+    overflow:hidden;
+}
+#fill{
+    width:0%;
+    height:100%;
+    background:#2f78c4;
+    transition:width .15s linear;
+}
+#percent{
+    margin-top:10px;
+    color:#9bbfe3;
+    font-weight:800;
+}
+#back{
+    margin-top:28px;
+    display:inline-block;
+    padding:12px 22px;
+    border-radius:10px;
+    border:1px solid #3c78ad;
+    background:#1c3852;
+    color:#fff;
+    font-weight:800;
+    text-decoration:none;
+}
+</style>
+</head>
+<body>
+<div id="header-title">
+    <div id="brand-title">APsI</div>
+    <hr />
+</div>
+
+<div id="cache-box">
+    <h1>Auto JB PS4 14.04</h1>
+    <p id="subtitle">Cache</p>
+    <div id="status">Menyiapkan cache...</div>
+    <div id="detail"></div>
+    <div class="bar"><div id="fill"></div></div>
+    <div id="percent">0%</div>
+    <a id="back" href="index.html">Kembali ke Beranda</a>
+</div>
+
+<script>
+(function(){
+    var app = window.applicationCache;
+    var fill = document.getElementById("fill");
+    var percent = document.getElementById("percent");
+    var status = document.getElementById("status");
+    var detail = document.getElementById("detail");
+    var finished = false;
+
+    function setProgress(p, msg, info) {
+        p = Math.max(0, Math.min(100, p));
+        fill.style.width = p + "%";
+        percent.textContent = p + "%";
+        status.textContent = msg;
+        detail.textContent = info || "";
+    }
+
+    function finish(msg, info) {
+        if (finished) return;
+        finished = true;
+        setProgress(100, msg, info || "Membuka Beranda PS4...");
+        window.setTimeout(function(){ window.location.replace("index.html"); }, 650);
+    }
+
+    if (!app) {
+        setProgress(0, "Application Cache tidak tersedia", "Browser ini tidak mendukung cache host.");
+        return;
+    }
+
+    app.addEventListener("checking", function(){
+        setProgress(0, "Memeriksa cache...", "Memeriksa versi manifest");
+    }, false);
+
+    app.addEventListener("downloading", function(){
+        setProgress(0, "Menyimpan file ke cache...", "Mengunduh file host yang diperlukan");
+    }, false);
+
+    app.addEventListener("progress", function(e){
+        var total = e.total || 0;
+        var loaded = e.loaded || 0;
+        var p = total ? Math.floor((loaded / total) * 100) : 0;
+        setProgress(p, "Menyimpan cache: " + p + "%", loaded + " / " + total + " sumber daya");
+    }, false);
+
+    app.addEventListener("cached", function(){
+        finish("Cache selesai — 100%", "Semua file sudah tersimpan di cache");
+    }, false);
+
+    app.addEventListener("updateready", function(){
+        try { app.swapCache(); } catch (e) {}
+        finish("Pembaruan cache selesai — 100%", "Versi host baru sudah siap");
+    }, false);
+
+    app.addEventListener("noupdate", function(){
+        finish("Cache sudah terbaru — 100%", "Tidak ada versi baru yang tersedia");
+    }, false);
+
+    app.addEventListener("error", function(){
+        if (app.status !== app.UNCACHED) {
+            finish("Menggunakan cache yang ada", "Pembaruan tidak tersedia; melanjutkan dengan versi tersimpan");
+        } else {
+            setProgress(0, "Gagal mengunduh cache", "Periksa koneksi host lalu muat ulang halaman ini");
+        }
+    }, false);
+
+    app.addEventListener("obsolete", function(){
+        setProgress(0, "Cache kedaluwarsa", "Muat ulang host untuk membuat cache baru");
+    }, false);
+
+    if (window.location.search.indexOf("update=1") !== -1) {
+        setProgress(0, "Memperbarui cache...", "Memeriksa file yang diperbarui");
+        window.setTimeout(function(){
+            try { app.update(); }
+            catch (e) { setProgress(0, "Gagal memperbarui cache", String(e)); }
+        }, 300);
+    } else if (app.status === app.IDLE) {
+        finish("Cache siap — 100%", "Menggunakan file host yang tersimpan");
+    } else if (app.status === app.UPDATEREADY) {
+        try { app.swapCache(); } catch (e) {}
+        finish("Pembaruan cache selesai — 100%", "Versi host baru sudah siap");
+    }
+})();
+</script>
+</body>
+</html>

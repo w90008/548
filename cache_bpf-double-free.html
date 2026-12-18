@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html manifest="bpf-double-free.manifest">
+<head>
+<title>Auto JB PS4 5.05 - 5.07</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>
+history.replaceState(null,null,'index.html');var histlength=history.length;history.go(-histlength);
+function DLProgress(e){Percent=(Math.round(e.loaded / e.total * 100));window.msgs.innerHTML="Installing Offline Cache: " + Percent + "%";}
+function DisplayCacheProgress(){window.msgs.innerHTML="Cache Berhasil diinstall ✔";setTimeout(function(){window.msgs.innerHTML="Tekan Tombol PS dan buka kembali Internet Browser";},1500);}
+window.applicationCache.addEventListener("progress",DLProgress,false);
+window.applicationCache.oncached=function(e){DisplayCacheProgress();};
+window.applicationCache.onupdateready=function(e){DisplayCacheProgress();};
+window.applicationCache.onerror=function(e){window.msgs.innerHTML="Error Install Cache! - Tekan OPTIONS > Settings > Clear Website Data";};
+</script>
+<h1>APsI</h1>
+<hr>
+<br>
+<h1 id=msgs style="font-size: 30px;margin-top: 65px;margin-bottom: 455px;">Mulai menginstall cache...</h1>
+<br>
+<br>
+<h1 class="credits-line">Special Thanks to:: TheFloW - SpecterDev - ChendoChap - Znullptr - Sleirsgoevy - SiSTRo - Feyzee - AlAzif - Kameleon - abc - ufm42 - GamerHack, dll.</h1>
+</body>
+</html>
